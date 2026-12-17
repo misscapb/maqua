@@ -4,6 +4,7 @@
   var DEMO = !API;
   var catalogo = [];
   var actual = null;
+  var textoCopiar = '';
   var WA_BREN = 'https://wa.me/528180200726'; // WhatsApp público de Bren para dudas
 
   var F = {
@@ -34,7 +35,7 @@
   };
   var INVITA = ' ¿Quieres ayudar a armar las bolsitas? Te esperamos el 25 de diciembre en la casa después de las 17 h.';
   var ERRORES = {
-    faltan_datos: 'Revisa tu nombre, cómo nos lo haces llegar y la casilla del aviso de privacidad.',
+    faltan_datos: 'Revisa tu nombre y cómo nos lo haces llegar.',
     agotado: 'Alguien acaba de apartar el último lugar de esto. Elige otra cosa, por favor.',
     no_existe: 'Este artículo ya no está en el catálogo.',
     ocupado: 'Hay mucha gente apuntándose. Intenta de nuevo en un momento.'
@@ -170,7 +171,6 @@
       colonia_calle: f.colonia_calle.value.trim(),
       fecha_recoleccion: f.fecha_recoleccion.value.trim(),
       recordatorio: f.recordatorio.checked,
-      acepto_privacidad: f.acepto_privacidad.checked,
       sitio_web: f.sitio_web.value,
       que_aporta: pregunta(actual) ? f.que_aporta.value.trim() : ''
     };
@@ -186,7 +186,7 @@
         : 'Para pasar a recogerlo necesitamos tu WhatsApp de 10 dígitos.';
       return;
     }
-    if (!datos.nombre || !datos.acepto_privacidad ||
+    if (!datos.nombre ||
         (datos.forma_entrega === 'pasen_a_recoger' && (!datos.colonia_calle || !datos.fecha_recoleccion))) {
       $('d-error').textContent = ERRORES.faltan_datos + (datos.forma_entrega === 'pasen_a_recoger' ? ' Para recogerlo necesitamos la dirección y el día.' : '');
       return;
@@ -207,7 +207,13 @@
       f.hidden = true; $('exito').hidden = false;
       $('e-codigo').textContent = r.codigo;
       $('e-whatsapp').href = WA_BREN + '?text=' + encodeURIComponent('Hola, soy padrino de la posada. Mi código es ' + r.codigo + '.');
-      $('e-texto').textContent = 'Te apuntaste con: ' + actual.articulo + (datos.que_aporta ? ': ' + datos.que_aporta : ' (' + actual.cantidad + ')') + '. ' + (r.entrega || '');
+      var conQue = actual.articulo + (datos.que_aporta ? ': ' + datos.que_aporta : ' (' + actual.cantidad + ')');
+      $('e-texto').textContent = 'Te apuntaste con: ' + conQue + '. ' + (r.entrega || '');
+      // Copiar: la confirmación completa, para que el padrino la guarde.
+      textoCopiar = 'Posada Navideña de Manos que Alimentan (26 de diciembre de 2026)\nMi código de padrino: ' + r.codigo + '\n' + $('e-texto').textContent;
+      // Compartir: solo qué y el código. Sin las instrucciones, para que la dirección de entrega no ande circulando.
+      $('e-compartir').href = 'https://wa.me/?text=' + encodeURIComponent('¡Ya me apunté a la Posada Navideña de Manos que Alimentan! Voy a llevar: ' + conQue + '. Mi código de padrino es ' + r.codigo + '. Tú también puedes sumarte: https://maqua.org/catalogo.html');
+      $('e-copiado').textContent = '';
       if (DEMO) pintar(); else cargar();
     }).catch(function () {
       $('d-error').textContent = 'No hay conexión o algo falló. Intenta de nuevo.';
@@ -219,6 +225,17 @@
     $('formulario').recordatorio.addEventListener('change', revisarRecoger);
     $('d-cancelar').addEventListener('click', function () { $('dialogo').close(); });
     $('e-cerrar').addEventListener('click', function () { $('dialogo').close(); });
+    $('e-copiar').addEventListener('click', function () {
+      var listo = function () { $('e-copiado').textContent = 'Copiado. Ya lo puedes pegar donde quieras.'; };
+      var respaldo = function () {
+        var t = document.createElement('textarea');
+        t.value = textoCopiar; $('exito').appendChild(t); t.select();
+        try { document.execCommand('copy'); listo(); } catch (e) { $('e-copiado').textContent = 'No se pudo copiar. Selecciona el texto y cópialo a mano.'; }
+        $('exito').removeChild(t);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(textoCopiar).then(listo, respaldo);
+      else respaldo();
+    });
     cargar();
   });
 })();

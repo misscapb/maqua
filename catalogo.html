@@ -49,8 +49,6 @@
 
     <label class="oculto" aria-hidden="true">Sitio web<input name="sitio_web" tabindex="-1" autocomplete="off"></label>
 
-    <label class="check"><input type="checkbox" name="acepto_privacidad"><span>Acepto el <a href="privacidad.html" target="_blank">aviso de privacidad</a>. Solo usamos mis datos para coordinar mi apoyo y se borran en enero.</span></label>
-
     <p id="d-error" class="error" role="alert"></p>
     <div class="acciones">
       <button type="button" class="secundario" id="d-cancelar">Cancelar</button>
@@ -65,6 +63,11 @@
     <p id="e-texto"></p>
     <p>Guarda tu código: con él verás tu apoyo en el <a href="inventario.html">inventario público</a>.</p>
     <p>¿Alguna duda? <a id="e-whatsapp" href="https://wa.me/528180200726" target="_blank" rel="noopener">Escríbenos por WhatsApp</a>.</p>
+    <div class="compartir">
+      <button type="button" class="boton-borde" id="e-copiar">Copiar</button>
+      <a class="boton-borde" id="e-compartir" href="https://wa.me/" target="_blank" rel="noopener">Compartir por WhatsApp</a>
+    </div>
+    <p id="e-copiado" class="copiado" role="status"></p>
     <div class="acciones"><button type="button" class="boton-chico" id="e-cerrar">Listo</button></div>
   </div>
 </dialog>
