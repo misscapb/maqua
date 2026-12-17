@@ -6,7 +6,7 @@
   var sesion = null;
   var DEMO_LISTA = [
     { fila: 2, fecha: '17 dic', codigo: 'MQA-001', articulo: 'Chocolates', cantidad: '100 piezas', nombre: 'Persona de ejemplo 1', whatsapp: '', forma: 'A casa (dulces)', recordatorio: 'no', estado: 'Recibido' },
-    { fila: 3, fecha: '17 dic', codigo: 'MQA-002', articulo: 'Patrocinio de sillas o mesas', cantidad: '20 sillas', nombre: 'Persona de ejemplo 2', whatsapp: '5500000000', forma: 'Directo a la posada, 10 AM', recordatorio: 'si', estado: 'Registrado' },
+    { fila: 3, fecha: '17 dic', codigo: 'MQA-002', articulo: 'Patrocinio de sillas o mesas', cantidad: '20 sillas', nombre: 'Persona de ejemplo 2', whatsapp: '5500000000', forma: 'Directo a la posada, 10 AM', recordatorio: 'si', voluntario: 'si', estado: 'Registrado' },
     { fila: 4, fecha: '18 dic', codigo: 'MQA-003', articulo: 'Bolillos', cantidad: '60 piezas', nombre: 'Persona de ejemplo 3', whatsapp: '', forma: 'Directo a la posada', recordatorio: 'no', estado: 'Registrado' }
   ];
   var ERRORES = {
@@ -37,6 +37,8 @@
   function pintar(lista) {
     $('entrada').hidden = true; $('panel').hidden = false;
     $('total').textContent = lista.length;
+    var vol = {}; lista.forEach(function (r) { if (r.voluntario === 'si') vol[r.nombre + '|' + r.codigo] = 1; });
+    $('voluntarios').textContent = Object.keys(vol).length;
     var cont = $('lista'); cont.textContent = '';
     if (!lista.length) cont.appendChild(el('p', null, 'Todavía no hay nadie apuntado.'));
     lista.forEach(function (r) {
@@ -44,6 +46,7 @@
       d.appendChild(el('h3', null, r.codigo + ' · ' + r.articulo));
       d.appendChild(el('p', null, 'Cantidad: ' + (r.cantidad || '—') + ' · Se apuntó: ' + (r.fecha || '—')));
       d.appendChild(el('p', null, 'Nombre: ' + r.nombre + (r.whatsapp ? ' · WhatsApp: ' + r.whatsapp : '') + (r.recordatorio === 'si' ? ' · Pidió recordatorio' : '')));
+      if (r.voluntario === 'si') d.appendChild(el('p', 'voluntario', '🙋 Voluntario el día del evento'));
       d.appendChild(el('p', null, 'Entrega: ' + r.forma));
       var pie = el('div', 'pie');
       pie.appendChild(el('span', 'estado', r.estado));

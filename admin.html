@@ -19,6 +19,7 @@ button:disabled{opacity:.5}
 .fila h3{margin:0;font-family:Georgia,serif;font-size:1.05rem}
 .fila p{margin:.3em 0;font-size:.92rem;color:var(--muted)}
 .fila .pie{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:8px}
+.fila p.voluntario{color:var(--mauve);font-weight:bold}
 .estado{font-weight:bold;color:var(--sage-osc)}
 .barra{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:16px 0}
 </style>
@@ -44,6 +45,7 @@ button:disabled{opacity:.5}
     </div>
     <h2>Apuntados (<span id="total">0</span>)</h2>
     <p>Si alguien se apuntó por error, bórralo aquí: desaparece de la lista pública y su lugar queda libre para otra persona.</p>
+    <p>Voluntarios para el día del evento: <strong id="voluntarios">0</strong> (están marcados con 🙋 en la lista).</p>
     <div id="lista"></div>
   </div>
   <p id="mensaje" role="alert"></p>

@@ -171,6 +171,7 @@
       colonia_calle: f.colonia_calle.value.trim(),
       fecha_recoleccion: f.fecha_recoleccion.value.trim(),
       recordatorio: f.recordatorio.checked,
+      voluntario: f.voluntario.checked,
       sitio_web: f.sitio_web.value,
       que_aporta: pregunta(actual) ? f.que_aporta.value.trim() : ''
     };
