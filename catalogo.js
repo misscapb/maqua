@@ -157,7 +157,11 @@
     var recoger = !!(sel && sel.value === 'pasen_a_recoger');
     $('d-recoger').hidden = !recoger;
     // El WhatsApp solo se pide si quieren recordatorio o si hay que pasar a recogerlo.
-    $('d-whatsapp').hidden = !(recoger || $('formulario').recordatorio.checked);
+    var f = $('formulario');
+    var obligatorio = recoger || f.recordatorio.checked;
+    // Si solo se apunta como voluntario, el WhatsApp se ofrece pero es opcional.
+    $('d-whatsapp').hidden = !(obligatorio || f.voluntario.checked);
+    $('d-whatsapp-texto').textContent = obligatorio ? 'Tu WhatsApp (10 dígitos)' : 'Tu WhatsApp (opcional, para avisarte a qué hora llegar)';
   }
 
   function enviar(ev) {
@@ -176,9 +180,13 @@
       que_aporta: pregunta(actual) ? f.que_aporta.value.trim() : ''
     };
     var pideWa = datos.recordatorio || datos.forma_entrega === 'pasen_a_recoger';
-    datos.whatsapp = pideWa ? f.whatsapp.value.replace(/\D/g, '').slice(-10) : '';
+    datos.whatsapp = (pideWa || datos.voluntario) ? f.whatsapp.value.replace(/\D/g, '').slice(-10) : '';
     if (pregunta(actual) && !datos.que_aporta) {
       $('d-error').textContent = 'Falta responder: ' + pregunta(actual);
+      return;
+    }
+    if (!pideWa && datos.whatsapp && datos.whatsapp.length !== 10) {
+      $('d-error').textContent = 'El WhatsApp debe tener 10 dígitos (o déjalo vacío).';
       return;
     }
     if (pideWa && datos.whatsapp.length !== 10) {
@@ -224,6 +232,7 @@
   document.addEventListener('DOMContentLoaded', function () {
     $('formulario').addEventListener('submit', enviar);
     $('formulario').recordatorio.addEventListener('change', revisarRecoger);
+    $('formulario').voluntario.addEventListener('change', revisarRecoger);
     $('d-cancelar').addEventListener('click', function () { $('dialogo').close(); });
     $('e-cerrar').addEventListener('click', function () { $('dialogo').close(); });
     $('e-copiar').addEventListener('click', function () {
