@@ -7,6 +7,7 @@ h1{font-size:2rem;margin:.2em 0}
 h2{font-size:1.3rem;margin-top:2em}
 .lema{color:var(--muted);font-style:italic;margin-top:0}
 .evento{background:#fff;border-left:6px solid var(--rosa);border-radius:12px;padding:16px 20px;margin:24px 0}
+.invitacion{display:block;width:100%;height:auto;border-radius:8px;margin-bottom:14px}
 .evento strong{color:var(--mauve)}
 .botones{display:grid;gap:14px;margin:28px 0}
 .boton{display:block;text-align:center;text-decoration:none;font-weight:bold;font-size:1.15rem;padding:18px;border-radius:999px;color:#fff;background:var(--rosa-osc)}
