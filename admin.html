@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Admin · MAQUA</title>
+<link rel="stylesheet" href="estilos.css">
+<style>
+label{display:block;margin:14px 0;font-weight:600;font-size:.95rem}
+input{display:block;width:100%;margin-top:4px;padding:10px;border:1px solid var(--rosa-suave);border-radius:8px;font:inherit;background:#fff}
+button{background:var(--rosa-osc);color:#fff;border:0;border-radius:999px;padding:12px 20px;font:inherit;font-weight:bold;cursor:pointer}
+button.secundario{background:#fff;color:var(--rosa-osc);border:1px solid var(--rosa-osc)}
+button.borrar{background:#a02c2c;padding:8px 14px;font-size:.9rem}
+button:disabled{opacity:.5}
+.aviso{background:#f9eeda;border-radius:8px;padding:8px 12px;font-size:.9rem}
+.error{color:#a02c2c}
+.fila{background:#fff;border-left:6px solid var(--rosa);border-radius:12px;padding:12px 16px;margin:12px 0}
+.fila h3{margin:0;font-family:Georgia,serif;font-size:1.05rem}
+.fila p{margin:.3em 0;font-size:.92rem;color:var(--muted)}
+.fila .pie{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:8px}
+.estado{font-weight:bold;color:var(--sage-osc)}
+.barra{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:16px 0}
+</style>
+</head>
+<body>
+<main>
+  <p><a href="index.html">← Inicio</a></p>
+  <h1>Administración</h1>
+  <p class="lema">Solo para las organizadoras</p>
+  <p id="aviso-demo" class="aviso" hidden>Modo de prueba: entra con cualquier usuario y contraseña. Los datos son de ejemplo y nada se guarda.</p>
+
+  <form id="entrada">
+    <label>Usuario<input name="usuario" autocomplete="username" autocapitalize="none" required></label>
+    <label>Contraseña<input type="password" name="clave" autocomplete="current-password" required></label>
+    <button type="submit" id="entrar">Entrar</button>
+  </form>
+
+  <div id="panel" hidden>
+    <div class="barra">
+      <button type="button" class="secundario" id="recargar">Actualizar lista</button>
+      <a href="subir.html">Subir foto de un apoyo</a>
+      <button type="button" class="secundario" id="salir">Salir</button>
+    </div>
+    <h2>Apuntados (<span id="total">0</span>)</h2>
+    <p>Si alguien se apuntó por error, bórralo aquí: desaparece de la lista pública y su lugar queda libre para otra persona.</p>
+    <div id="lista"></div>
+  </div>
+  <p id="mensaje" role="alert"></p>
+</main>
+<script src="config.js"></script>
+<script src="admin.js"></script>
+</body>
+</html>

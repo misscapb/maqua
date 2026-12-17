@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Subir foto · MAQUA</title>
+<link rel="stylesheet" href="estilos.css">
+<style>
+label{display:block;margin:14px 0;font-weight:600;font-size:.95rem}
+input,select{display:block;width:100%;margin-top:4px;padding:10px;border:1px solid var(--rosa-suave);border-radius:8px;font:inherit;background:#fff}
+button{background:var(--rosa-osc);color:#fff;border:0;border-radius:999px;padding:14px 22px;font:inherit;font-weight:bold;cursor:pointer;width:100%}
+button:disabled{opacity:.5}
+#vista{display:block;max-width:100%;border-radius:12px;margin:10px 0}
+.aviso{background:#f9eeda;border-radius:8px;padding:8px 12px;font-size:.9rem}
+.error{color:#a02c2c}.bien{color:var(--sage-osc);font-weight:bold}
+</style>
+</head>
+<body>
+<main>
+  <h1>Subir foto de un apoyo</h1>
+  <p class="lema">Solo para las organizadoras</p>
+  <p id="aviso-demo" class="aviso" hidden>Modo de prueba: la foto no se guarda.</p>
+  <p class="aviso">Recuerda: <strong>fotos sin rostros</strong>. Solo el donativo con la etiqueta de su código.</p>
+
+  <form id="formulario">
+    <label>Contraseña de organizadoras<input type="password" name="clave" autocomplete="off" required></label>
+    <label>¿De qué apoyo es la foto?<select name="apoyo" required><option value="">Cargando lista…</option></select></label>
+    <label>Foto<input type="file" name="foto" accept="image/*" required></label>
+    <img id="vista" alt="Vista previa de la foto" hidden>
+    <p id="mensaje" role="alert"></p>
+    <button type="submit" id="enviar">Subir foto</button>
+  </form>
+  <p>Al subir la foto, ese apoyo queda marcado como <strong>Recibido</strong> con la fecha de hoy y la foto aparece en el <a href="inventario.html">inventario público</a>.</p>
+</main>
+<script src="config.js"></script>
+<script src="subir.js"></script>
+</body>
+</html>

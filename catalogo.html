@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Catálogo de la posada</title>
+<meta name="description" content="Elige qué aportar a la Posada Navideña del 26 de diciembre. Cada cosa tiene lugares contados para asegurar una buena distribución de lo necesario.">
+<meta property="og:title" content="Catálogo de la Posada Navideña · Manos que Alimentan">
+<meta property="og:description" content="Elige con qué te sumas a la posada del 26 de diciembre. Cada cosa tiene lugares contados.">
+<meta property="og:image" content="https://maqua.org/img/manos.jpg">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="estilos.css">
+<link rel="stylesheet" href="catalogo.css">
+</head>
+<body>
+<main>
+  <p><a href="index.html">← Inicio</a></p>
+  <h1>¿Con qué te sumas?</h1>
+  <p class="lema">Posada Navideña · 26 de diciembre de 2026</p>
+  <p>Cada cosa tiene lugares contados para asegurar una buena distribución de lo necesario. Elige una, cómprala donde prefieras y dinos cómo nos la haces llegar: a la posada, a casa de Blanquis (col. Las Puentes, enfrente de la Prepa 7) o pasamos a recogerla. Al apuntarte te damos tu <strong>código de padrino</strong>.</p>
+  <p>Cualquier duda te puedes comunicar por <a href="https://wa.me/528180200726" target="_blank" rel="noopener">WhatsApp al 81 8020 0726</a>.</p>
+  <p id="aviso-demo" class="aviso" hidden>Modo de prueba: estos datos son de ejemplo y nada se guarda.</p>
+  <p id="cargando">Cargando catálogo…</p>
+  <div id="catalogo"></div>
+
+  <footer>
+    No recibimos dinero: todo se compra y se entrega directo. <a href="privacidad.html">Aviso de privacidad</a> · <a href="inventario.html">Inventario público</a>
+    <p class="admin"><a href="admin.html">ADMIN</a></p>
+  </footer>
+</main>
+
+<dialog id="dialogo">
+  <form id="formulario" method="dialog" novalidate>
+    <h2 id="d-titulo"></h2>
+    <p id="d-detalle" class="detalle"></p>
+
+    <label id="d-libre" hidden><span id="d-pregunta"></span><input name="que_aporta" maxlength="110"></label>
+    <label>Tu nombre<input name="nombre" required maxlength="60" autocomplete="given-name"></label>
+
+    <fieldset id="d-formas"><legend>¿Cómo nos lo haces llegar?</legend></fieldset>
+
+    <div id="d-recoger" hidden>
+      <label>¿Dónde pasamos por él? (calle, número y colonia)<input name="colonia_calle" maxlength="110"></label>
+      <label>¿Qué día y a qué hora?<input name="fecha_recoleccion" maxlength="60" placeholder="Ej. sábado 20 por la mañana"></label>
+    </div>
+
+    <label class="check"><input type="checkbox" name="recordatorio"><span>Quiero que me manden un recordatorio por WhatsApp (opcional)</span></label>
+    <label id="d-whatsapp" hidden>Tu WhatsApp (10 dígitos)<input name="whatsapp" inputmode="numeric" maxlength="14" autocomplete="tel-national"></label>
+
+    <label class="oculto" aria-hidden="true">Sitio web<input name="sitio_web" tabindex="-1" autocomplete="off"></label>
+
+    <label class="check"><input type="checkbox" name="acepto_privacidad"><span>Acepto el <a href="privacidad.html" target="_blank">aviso de privacidad</a>. Solo usamos mis datos para coordinar mi apoyo y se borran en enero.</span></label>
+
+    <p id="d-error" class="error" role="alert"></p>
+    <div class="acciones">
+      <button type="button" class="secundario" id="d-cancelar">Cancelar</button>
+      <button type="submit" class="boton-chico" id="d-enviar">Me apunto</button>
+    </div>
+  </form>
+
+  <div id="exito" hidden>
+    <h2>¡Gracias!</h2>
+    <p>Tu código de padrino es</p>
+    <p class="codigo" id="e-codigo"></p>
+    <p id="e-texto"></p>
+    <p>Guarda tu código: con él verás tu apoyo en el <a href="inventario.html">inventario público</a>.</p>
+    <p>¿Alguna duda? <a id="e-whatsapp" href="https://wa.me/528180200726" target="_blank" rel="noopener">Escríbenos por WhatsApp</a>.</p>
+    <div class="acciones"><button type="button" class="boton-chico" id="e-cerrar">Listo</button></div>
+  </div>
+</dialog>
+
+<script src="config.js"></script>
+<script src="catalogo.js"></script>
+</body>
+</html>

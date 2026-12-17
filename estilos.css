@@ -1,0 +1,26 @@
+:root{--rosa:#C97B84;--rosa-osc:#A85968;--rosa-suave:#ECC7CC;--sage:#A7BEAE;--sage-osc:#5C7A6A;--dorado:#D4A574;--mauve:#8B4A6B;--crema:#FBF5F5;--texto:#3D3837;--muted:#6B5F58}
+*{box-sizing:border-box}
+body{margin:0;background:var(--crema);color:var(--texto);font:17px/1.6 Calibri,"Segoe UI",system-ui,sans-serif}
+main{max-width:640px;margin:0 auto;padding:32px 16px 48px}
+h1,h2{font-family:Georgia,serif;color:var(--rosa-osc);line-height:1.2}
+h1{font-size:2rem;margin:.2em 0}
+h2{font-size:1.3rem;margin-top:2em}
+.lema{color:var(--muted);font-style:italic;margin-top:0}
+.evento{background:#fff;border-left:6px solid var(--rosa);border-radius:12px;padding:16px 20px;margin:24px 0}
+.evento strong{color:var(--mauve)}
+.botones{display:grid;gap:14px;margin:28px 0}
+.boton{display:block;text-align:center;text-decoration:none;font-weight:bold;font-size:1.15rem;padding:18px;border-radius:999px;color:#fff;background:var(--rosa-osc)}
+.boton.sage{background:var(--sage-osc)}
+.boton small{display:block;font-weight:normal;font-size:.9rem;opacity:.95}
+.caja{background:#fff;border-left:6px solid var(--sage);border-radius:12px;padding:12px 20px}
+ul{padding-left:1.2em}
+footer{margin-top:40px;font-size:.9rem;color:var(--muted);border-top:1px solid var(--rosa-suave);padding-top:16px}
+a{color:var(--rosa-osc)}
+.inicio{text-align:center}
+.inicio h1{font-size:2.2rem}
+.portada{display:block;width:100%;height:auto;border-radius:16px;margin:20px 0 8px}
+.inicio .evento,.inicio .caja,.inicio h2,.inicio p,.inicio footer{text-align:left}
+.nota-dinero{margin-top:2em;background:#fff;border-left:6px solid var(--dorado);border-radius:12px;padding:12px 20px}
+.admin{margin:14px 0 0;font-size:.75rem;letter-spacing:.08em}
+.admin a{color:var(--muted)}
+.pendiente{background:#fff3cd;padding:0 4px;border-radius:4px}

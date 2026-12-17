@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Inventario público</title>
+<link rel="stylesheet" href="estilos.css">
+<style>
+table{width:100%;border-collapse:collapse;background:#fff;border-radius:12px;overflow:hidden;font-size:.9rem}
+td:first-child{white-space:nowrap}
+th,td{text-align:left;padding:8px 8px;border-bottom:1px solid var(--rosa-suave)}
+th{background:var(--rosa-suave);color:var(--texto)}
+.estado{font-weight:bold;color:var(--sage-osc)}
+.tabla{overflow-x:auto}
+.fotos{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px}
+.fotos figure{margin:0;background:#fff;border-radius:10px;padding:6px;text-align:center;font-size:.85rem;color:var(--muted)}
+.fotos img{width:100%;border-radius:6px;display:block}
+.aviso{background:#f9eeda;border-radius:8px;padding:8px 12px;font-size:.9rem}
+</style>
+</head>
+<body>
+<main>
+  <h1>Inventario público</h1>
+  <p class="lema">Posada Navideña · 26 de diciembre de 2026</p>
+
+  <p>Aquí aparece cada apoyo desde que alguien se apunta, con su código de padrino. Busca tu código (te lo dimos al apuntarte) para ver cómo va el tuyo: primero sale como <strong>Registrado</strong> y cambia a <strong>Recibido</strong> cuando nos llega. No publicamos nombres ni teléfonos.</p>
+  <p id="aviso-demo" class="aviso" hidden>Modo de prueba: estos datos son de ejemplo.</p>
+
+  <h2>Apuntados</h2>
+  <div class="tabla">
+  <table>
+    <thead><tr><th>Código</th><th>Qué</th><th>Cant.</th><th>Recibido</th><th>Estado</th></tr></thead>
+    <tbody id="apuntados"></tbody>
+  </table>
+  </div>
+  <p id="cargando">Cargando lista…</p>
+
+  <h2>Fotos del evento</h2>
+  <p>Cada apoyo que llega, con la etiqueta de su código. Sin rostros, como nos comprometimos.</p>
+  <div class="fotos" id="fotos"></div>
+  <p id="sin-fotos" hidden>Aquí irán apareciendo las fotos conforme lleguen los apoyos.</p>
+
+  <footer><a href="index.html">Volver al inicio</a> · <a href="privacidad.html">Aviso de privacidad</a></footer>
+</main>
+<script src="config.js"></script>
+<script src="inventario.js"></script>
+</body>
+</html>

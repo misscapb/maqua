@@ -1,0 +1,9 @@
+{
+ "ok": true,
+ "inventario": [
+  {"codigo": "MQA-001", "que": "Chocolates", "cantidad": "100 piezas", "recibido": "20 dic", "estado": "Recibido"},
+  {"codigo": "MQA-002", "que": "Patrocinio de sillas o mesas", "cantidad": "20 sillas", "recibido": "", "estado": "Registrado"},
+  {"codigo": "MQA-002", "que": "Bolillos", "cantidad": "60 piezas", "recibido": "", "estado": "Registrado"},
+  {"codigo": "MQA-003", "que": "Lo que tú quieras aportar", "cantidad": "2 piñatas", "recibido": "", "estado": "Registrado"}
+ ]
+}
